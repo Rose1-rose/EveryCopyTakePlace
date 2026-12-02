@@ -58,6 +58,17 @@ const catalogue = [
     ],
   },
   {
+    id: "digital-physical-film",
+    title: ["Digital & Physical", "Digital & Physical"],
+    credit: ["Ruoxi Wu · Video, 3 min 13 sec", "Ruoxi Wu · 影像，3 分 13 秒"],
+    description: [
+      "The film brings street photographs, printing processes, and images on a computer screen into a single sequence.",
+      "影片把街头照片、印刷过程与电脑屏幕上的图像放在同一段影像里。",
+    ],
+    image: "exhibition/film/poster.webp",
+    videoFile: "exhibition/film/digital-physical.mp4",
+  },
+  {
     id: "sweatshoppe-video-painting-europe",
     source: "https://vimeo.com/39765217",
     video: "https://player.vimeo.com/video/39765217?dnt=1",

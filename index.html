@@ -3,160 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="Every Copy Takes Place explores how information is transformed, copied, and presented across physical and digital media.">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="Explore Every Copy Takes Place, a two-floor exhibition on how images and information move between physical and digital media.">
   <title>Every Copy Takes Place</title>
   <link rel="stylesheet" href="exhibition/styles.css">
-  <link rel="preload" href="exhibition/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="exhibition/tour/pannellum.css">
+  <link rel="stylesheet" href="exhibition/tour.css">
+  <link rel="preload" href="exhibition/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="exhibition/tour/pannellum.js" defer></script>
   <script src="exhibition/catalogue.js" defer></script>
-  <script src="exhibition/site.js" defer></script>
+  <script src="exhibition/exhibition-text.js" defer></script>
+  <script src="exhibition/tour-data.js" defer></script>
+  <script src="exhibition/wall-projection-data.js" defer></script>
+  <script src="exhibition/wall-film.js" defer></script>
+  <script src="exhibition/tour.js" defer></script>
 </head>
-<body id="top">
-  <a class="skip" href="#overview" data-copy="skip">Skip to content</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="#top" aria-label="Every Copy Takes Place home">
-        Every Copy <i>Takes Place</i>
-      </a>
-      <nav class="navigation" aria-label="Exhibition" data-label="nav">
-        <a href="#overview" data-copy="navOverview">Overview</a>
-        <a class="catalogue-link" href="#works" data-copy="navCatalogue">Catalogue</a>
-        <a href="#journey" data-copy="navFloorPlan">Floor Plan</a>
-      </nav>
-      <div class="languages" aria-label="Language" data-label="language">
-        <button type="button" data-language="en" aria-pressed="true">EN</button>
-        <button type="button" data-language="zh" aria-pressed="false" lang="zh-Hans">中文</button>
-      </div>
+<body class="tour-page">
+  <a class="skip" href="#gallery" data-text="skip">Skip to gallery</a>
+  <header class="tour-header">
+    <div class="tour-identity">
+      <h1>Every Copy Takes Place</h1>
+      <p class="tour-question" data-text="entranceQuestion">What changes when an image moves between a screen, a printed page, and the space around you?</p>
     </div>
+    <nav class="tour-menu" aria-label="Exhibition" data-label="exhibitionNav">
+      <button type="button" data-panel="about" aria-haspopup="dialog" data-text="about">About</button>
+      <button type="button" data-panel="visit" aria-haspopup="dialog" data-text="visit">Visit route</button>
+      <button type="button" data-panel="works" aria-haspopup="dialog" data-text="works">Works</button>
+      <button type="button" data-panel="photos" aria-haspopup="dialog" data-text="photos">Photos</button>
+    </nav>
+    <nav class="tour-languages" aria-label="Language" data-label="language">
+      <a href="./" data-lang="en" aria-current="page" lang="en">EN</a>
+      <a href="./?lang=zh" data-lang="zh" lang="zh-Hans">中文</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="intro shell" id="overview" aria-labelledby="exhibition-title">
-      <div class="intro-title">
-        <p class="section-kicker" data-copy="introLabel">Exhibition</p>
-        <h1 id="exhibition-title">Every Copy<br><i>Takes Place</i></h1>
+  <main class="tour-main" id="gallery">
+    <section class="tour-stage" id="tour-stage" aria-label="Gallery" data-label="gallery">
+      <div id="panorama" role="region" aria-label="360° gallery view" data-label="panorama"></div>
+      <button type="button" class="screening-shortcut" data-stop="screening">Front view</button>
+      <video class="wall-video-source" id="wall-video" preload="none" playsinline aria-hidden="true"></video>
+      <div class="wall-controls" id="wall-controls" role="group" aria-label="Wall film controls" data-label="wallControls" hidden>
+        <button type="button" id="wall-play" data-text="playFilm">Play film</button>
+        <input type="range" class="wall-position" id="wall-seek" min="0" max="0" step="1" value="0" aria-label="Film position" data-label="filmPosition" disabled>
+        <span id="wall-time">0:00</span>
+        <button type="button" id="wall-sound" data-text="muteFilm">Mute</button>
+        <button type="button" id="wall-full-frame" data-text="filmFullFrame" aria-haspopup="dialog" hidden>Full frame</button>
+        <p id="wall-status" role="status" hidden></p>
+        <a id="wall-fallback" class="underlined" data-text="openFilm" hidden>Open video file</a>
       </div>
-      <div class="intro-note">
-        <h2 data-copy="conceptHeading">Exhibition Concept</h2>
-        <p data-copy="conceptIntro">Every Copy Takes Place explores how information is continually transformed, copied, recombined, and presented anew as it moves between physical and digital media. The exhibition considers the forms information takes in different media and how medium, material, and space shape its presentation and our experience of looking.</p>
-        <a class="underlined" href="#exhibition-concept" data-copy="conceptLink">Read the exhibition concept</a>
+      <div id="tour-error" class="tour-error" hidden>
+        <p data-text="unavailable">The 360° view couldn’t load. The works and exhibition guide are available.</p>
+        <button type="button" data-panel="works" aria-haspopup="dialog" data-text="works">Works</button>
+        <a href="catalogue.html" data-return data-text="guide">Exhibition guide</a>
       </div>
-    </section>
-
-    <section class="concept-sheet shell" id="exhibition-concept" aria-label="Exhibition concept, continued" data-label="conceptContinuation">
-      <div class="concept-grid">
-        <div>
-          <h3 data-copy="physicalHeading">Physical</h3>
-          <p data-copy="conceptPhysical">In the physical world, information depends on a tangible carrier such as paper, a photograph, a book, or a print. Each has dimensions, weight, texture, and a specific location. Every copy produces a new object and occupies new space. What can be preserved and how it circulates depend on the material, the way it is made, and the conditions around it.</p>
+      <aside class="tour-label" id="tour-label" aria-labelledby="label-title" hidden>
+        <div class="tour-label-top">
+          <p class="label-kind" data-text="artworkLabel">Artwork label</p>
+          <button type="button" id="close-label" data-label="close" aria-label="Close artwork label">×</button>
         </div>
-        <div>
-          <h3 data-copy="digitalHeading">Digital</h3>
-          <p data-copy="conceptDigital">Digital technologies encode information as data that computers can process. An image can be computed, taken apart, edited, duplicated, and recombined. The same information can appear at different resolutions and in different file formats and visual forms, and travel between devices and spaces through digital networks.</p>
-        </div>
-        <div>
-          <h3 data-copy="hybridHeading">Hybrid</h3>
-          <p data-copy="conceptHybrid">Digital information remains tied to the material world. Images depend on screens, computers, storage devices, and other physical media to appear and be perceived. Printing, projection, and related processes give digital information physical form, so it takes on a material, a scale, and a location again.</p>
-        </div>
-      </div>
-      <div class="concept-close">
-        <p data-copy="conceptWorks">Through photography, print works, interactive digital installations, and moving images shown in space, the exhibition traces these transformations. Visitors can observe the forms physical and digital information take and experience how the same information produces new visual relationships through interaction, movement, and changes in viewpoint.</p>
-        <p class="concept-question" data-copy="conceptQuestion">What happens to information when it passes from one medium to another? How much of what we perceive and understand is shaped by the medium, the material, and the space in which we encounter it?</p>
-      </div>
+        <div class="tour-label-body" id="label-body"></div>
+      </aside>
+      <p class="view-note" id="view-note" data-text="balconyPrompt" hidden>Look back at the suspended portraits. What lines up differently from here?</p>
+      <noscript><p class="tour-error">Enable JavaScript to explore the 360° gallery. <a href="catalogue.html">Read the exhibition guide</a></p></noscript>
     </section>
-
-    <section class="collection shell" id="works" aria-labelledby="collection-title">
-      <div class="section-heading">
-        <h2 id="collection-title" data-copy="catalogueTitle">Works &amp; references</h2>
-      </div>
-      <div class="catalogue-grid" id="catalogue-grid"></div>
-      <noscript><p>Enable JavaScript to browse the exhibition catalogue.</p></noscript>
-    </section>
-
-    <section class="floor-plan" id="journey" aria-labelledby="floor-title">
-      <div class="shell">
-        <div class="floor-heading">
-          <h2 id="floor-title" data-copy="navFloorPlan">Floor Plan</h2>
-          <p data-copy="floorIntro">Across two floors, physical and digital works share space. The model shows how three ways of presenting information change what can be seen and how it is encountered.</p>
+    <div class="tour-navigation">
+      <div class="tour-location">
+        <div class="tour-floors" role="group" aria-label="Choose a floor" data-label="floorControls">
+          <button type="button" data-floor="1" aria-pressed="true" data-text="floor1">Floor 1</button>
+          <button type="button" data-floor="2" aria-pressed="false" data-text="floor2">Floor 2</button>
         </div>
-
-        <article class="space" id="print">
-          <figure class="space-visual">
-            <img src="exhibition/route-print.webp" alt="View from the printing case toward a framed manuscript and rows of printed books" data-alt="printingAlt" loading="lazy" width="1120" height="750">
-            <figcaption data-copy="printingCaption">Print display and book spines along the left wall</figcaption>
-          </figure>
-          <div class="space-copy">
-            <p class="section-kicker" data-copy="physicalLocation">Floor 1 · Left of the entrance</p>
-            <h3 data-copy="physicalHeading">Physical</h3>
-            <p data-copy="floorPhysical">The printing block, illuminated manuscript, and book spines on the left of the entrance give information a visible scale and a place. The case, wall, and shelves make the differences between a carved surface, a page, and a volume apparent.</p>
-          </div>
-        </article>
-
-        <article class="space space-reverse" id="digital">
-          <div class="space-copy">
-            <p class="section-kicker" data-copy="digitalLocation">Floor 1 · Right side</p>
-            <h3 data-copy="digitalHeading">Digital</h3>
-            <p data-copy="floorDigital">Images in Ruoxi Wu’s Becoming Data take shape within a computer game. In Rafael Lozano-Hemmer’s Please Empty Your Pockets, visitors place small objects on a conveyor belt. A scanner records them, and their digital images can reappear on the belt after the objects have been removed.</p>
-          </div>
-          <div class="digital-works">
-            <figure class="space-visual">
-              <img src="exhibition/space-becoming-data.webp" alt="Becoming Data with its screen, controls, and photographic prints in the exhibition model" data-alt="digitalGameAlt" loading="lazy" width="1120" height="750">
-              <figcaption><i>Becoming Data</i> · Ruoxi Wu</figcaption>
-            </figure>
-            <figure class="space-visual">
-              <img src="exhibition/space-scanner.webp" alt="Scanner and illuminated table along the right wall in the exhibition model" data-alt="digitalScannerAlt" loading="lazy" width="1120" height="750">
-              <figcaption><i>Please Empty Your Pockets</i> · Rafael Lozano-Hemmer</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="space" id="atrium">
-          <figure class="space-visual">
-            <img src="exhibition/route-upper.webp" alt="Suspended portrait fragments viewed across the atrium from the second floor" data-alt="upperAlt" loading="lazy" width="1120" height="750">
-            <figcaption data-copy="upperCaption">Suspended portraits viewed across the atrium</figcaption>
-          </figure>
-          <div class="space-copy">
-            <p class="section-kicker" data-copy="hybridLocation">Atrium · Across both floors</p>
-            <h3 data-copy="hybridHeading">Hybrid</h3>
-            <p data-copy="floorHybrid">Translucent panels carry printed portrait fragments into the atrium. Their separation, height, and overlap become part of the image. From the ground floor or along the upper railing, the fragments are seen in different relationships to each other and to the room.</p>
-          </div>
-        </article>
+        <p id="tour-place" class="tour-place" aria-live="polite">Entrance</p>
       </div>
-    </section>
+      <div class="tour-zoom" role="group" aria-label="Zoom controls" data-label="zoomControls">
+        <button type="button" data-zoom="out" aria-label="Zoom out" data-label="zoomOut" disabled>−</button>
+        <button type="button" data-zoom="in" aria-label="Zoom in" data-label="zoomIn" disabled>+</button>
+        <button type="button" data-zoom="reset" aria-label="Reset view" data-label="resetView" data-text="reset" disabled>Reset</button>
+      </div>
+      <p class="tour-instructions">
+        <span data-text="drag">Drag to look around</span>
+        <span><i class="legend-move" aria-hidden="true"></i><span data-text="move">Move</span></span>
+        <span><i class="legend-work" aria-hidden="true">+</i><span data-text="read">Read a label</span></span>
+      </p>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a class="wordmark" href="#top">Every Copy <i>Takes Place</i></a>
-      <a class="underlined" href="#top" data-copy="backTop">Back to top</a>
+  <dialog class="gallery-sheet" id="about" aria-labelledby="about-title">
+    <div class="sheet-header">
+      <h2 id="about-title" data-text="concept">Exhibition Concept</h2>
+      <form method="dialog"><button class="sheet-close" aria-label="Close panel" data-label="closePanel">×</button></form>
     </div>
-  </footer>
-
-  <template id="catalogue-card">
-    <article class="catalogue-card">
-      <button type="button" class="card-button">
-        <span class="card-visual"></span>
-        <span class="card-copy">
-          <span class="card-title"></span>
-          <span class="card-credit"></span>
-          <span class="card-description"></span>
-        </span>
-      </button>
-    </article>
-  </template>
-
-  <dialog class="catalogue-dialog" aria-labelledby="detail-title">
-    <div class="dialog-top">
-      <p class="section-kicker" data-copy="detailLabel">Catalogue</p>
-      <form method="dialog"><button type="submit" class="close-button" autofocus aria-label="Close" data-label="close">×</button></form>
+    <div class="sheet-content sheet-concept">
+      <p class="sheet-lead" data-exhibition="conceptIntro"></p>
+      <section>
+        <h3 data-exhibition="physicalHeading">Physical</h3>
+        <p data-exhibition="conceptPhysical"></p>
+      </section>
+      <section>
+        <h3 data-exhibition="digitalHeading">Digital</h3>
+        <p data-exhibition="conceptDigital"></p>
+      </section>
+      <section>
+        <h3 data-exhibition="hybridHeading">Hybrid</h3>
+        <p data-exhibition="conceptHybrid"></p>
+      </section>
+      <p data-exhibition="conceptWorks"></p>
+      <p class="concept-question" data-exhibition="conceptQuestion"></p>
+      <button type="button" class="sheet-action" data-panel="visit" aria-haspopup="dialog" data-text="visit">Visit route</button>
     </div>
-    <div class="detail-layout">
-      <div class="detail-visual"></div>
-      <div class="detail-copy">
-        <h2 id="detail-title"></h2>
-        <p class="card-credit" id="detail-credit"></p>
-        <p id="detail-description"></p>
-        <a id="detail-source" class="underlined" target="_blank" rel="noreferrer" data-copy="detailSource">Source</a>
+  </dialog>
+
+  <dialog class="photo-viewer film-viewer" id="film-viewer" aria-labelledby="film-viewer-title">
+    <div class="photo-viewer-header">
+      <h2 id="film-viewer-title">Digital &amp; Physical</h2>
+      <form method="dialog"><button class="sheet-close" aria-label="Close panel" data-label="closePanel">×</button></form>
+    </div>
+    <div id="film-viewer-media"></div>
+  </dialog>
+
+  <dialog class="gallery-sheet" id="visit" aria-labelledby="visit-title">
+    <div class="sheet-header">
+      <h2 id="visit-title" data-text="visit">Visit route</h2>
+      <form method="dialog"><button class="sheet-close" aria-label="Close panel" data-label="closePanel">×</button></form>
+    </div>
+    <div class="sheet-content sheet-route">
+      <p class="sheet-lead" data-text="routeIntro">Walk through the first floor, then go upstairs to look across the atrium. From the balcony you see the same suspended portraits at a different height.</p>
+      <button type="button" class="sheet-action" data-stop="screening">Front view</button>
+      <div class="route-section">
+        <p class="route-location" data-exhibition="physicalLocation"></p>
+        <h3 data-exhibition="physicalHeading">Physical</h3>
+        <p data-exhibition="floorPhysical"></p>
+        <button type="button" class="sheet-action" data-stop="print">Print gallery</button>
+        <button type="button" class="sheet-action" data-panel="photos" aria-haspopup="dialog" data-text="photoTitle">Installation views</button>
       </div>
+      <div class="route-section">
+        <p class="route-location" data-exhibition="digitalLocation"></p>
+        <h3 data-exhibition="digitalHeading">Digital</h3>
+        <p data-exhibition="floorDigital"></p>
+        <button type="button" class="sheet-action" data-stop="digital">Screen and prints</button>
+        <button type="button" class="sheet-action" data-stop="scanner">Scanning installation</button>
+      </div>
+      <div class="route-section">
+        <p class="route-location" data-exhibition="hybridLocation"></p>
+        <h3 data-exhibition="hybridHeading">Hybrid</h3>
+        <p data-exhibition="floorHybrid"></p>
+        <button type="button" class="sheet-action" data-stop="upper">Atrium balcony</button>
+      </div>
+      <div class="route-section">
+        <h3 data-text="viewpoints">Viewpoints</h3>
+        <div id="tour-stops" class="tour-stops"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="gallery-sheet" id="works" aria-labelledby="works-title">
+    <div class="sheet-header">
+      <h2 id="works-title" data-text="works">Works</h2>
+      <form method="dialog"><button class="sheet-close" aria-label="Close panel" data-label="closePanel">×</button></form>
+    </div>
+    <div class="sheet-content">
+      <div id="work-index" class="tour-index-grid"></div>
+      <a class="underlined" href="catalogue.html#works" data-return data-text="catalogue">Illustrated catalogue</a>
+    </div>
+  </dialog>
+
+  <dialog class="gallery-sheet photo-sheet" id="photos" aria-labelledby="photos-title">
+    <div class="sheet-header">
+      <h2 id="photos-title" data-text="photoTitle">Installation views</h2>
+      <form method="dialog"><button class="sheet-close" aria-label="Close panel" data-label="closePanel">×</button></form>
+    </div>
+    <div class="sheet-content">
+      <p class="view-credit" data-text="photoCredit">Photographic views rendered from the exhibition model.</p>
+      <div id="photo-grid"></div>
+    </div>
+  </dialog>
+
+  <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-title">
+    <div class="photo-viewer-header">
+      <h2 id="photo-viewer-title"></h2>
+      <form method="dialog"><button class="sheet-close" aria-label="Close photograph" data-label="closePhoto">×</button></form>
+    </div>
+    <figure>
+      <img id="photo-viewer-image" width="1440" height="960" alt="">
+      <figcaption id="photo-viewer-caption"></figcaption>
+    </figure>
+    <div class="photo-viewer-actions">
+      <button type="button" class="sheet-action" id="photo-location" data-text="locatePhoto">View this location</button>
+      <a class="underlined" id="photo-download" download data-text="downloadPhoto">Download image</a>
     </div>
   </dialog>
 </body>
