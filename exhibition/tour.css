@@ -381,10 +381,6 @@
 .index-label[hidden] { display: none; }
 
 .photo-sheet { width: min(100%, 60rem); }
-.sheet-content .view-credit {
-  color: var(--ink-muted);
-  font-size: .87rem;
-}
 .photo-section + .photo-section { margin-block-start: clamp(1.5rem, 4vw, 3rem); }
 .photo-section > h3 {
   margin-block-end: .9rem;
@@ -411,11 +407,6 @@
 .installation-view h4 {
   font-size: clamp(1.08rem, 2.1vw, 1.52rem);
   line-height: 1.14;
-}
-.installation-view figcaption p {
-  margin-top: .24rem;
-  color: var(--ink-muted);
-  font-size: .92rem;
 }
 .label-photo {
   min-height: 2.75rem;
@@ -453,11 +444,6 @@
   max-height: 70dvh;
   object-fit: contain;
   background: var(--warm);
-}
-.photo-viewer figcaption {
-  padding-block: .55rem .18rem;
-  color: var(--ink-muted);
-  font-size: .92rem;
 }
 .photo-viewer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .85rem; margin-top: .6rem; }
 .photo-viewer-actions .sheet-action { margin: 0; }

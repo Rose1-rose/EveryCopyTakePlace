@@ -16,7 +16,6 @@ const copy = {
   photos: ["Photos", "摄影"],
   photoTitle: ["Installation views", "展厅摄影"],
   photoBetweenFloors: ["Between floors", "两层之间"],
-  photoCredit: ["Photographic views rendered from the exhibition model.", "以下摄影视图渲染自展厅模型。"],
   viewPhotograph: ["View installation photograph", "查看展厅照片"],
   closePhoto: ["Close photograph", "关闭照片"],
   locatePhoto: ["View this location", "在全景中查看"],
@@ -151,7 +150,6 @@ function openPhotograph(photo) {
   photoViewerImage.src = source;
   photoViewerImage.alt = local(photo.alt);
   document.querySelector("#photo-viewer-title").textContent = local(photo.title);
-  document.querySelector("#photo-viewer-caption").textContent = local(photo.caption);
   document.querySelector("#photo-download").href = source;
   photoLocation.hidden = !viewer || previewFailed;
   photoLocation.onclick = () => {
@@ -522,7 +520,7 @@ function photographCard(photo) {
   trigger.append(image);
   trigger.addEventListener("click", () => openPhotograph(photo));
   const caption = element("figcaption");
-  caption.append(element("h4", "", local(photo.title)), element("p", "", local(photo.caption)));
+  caption.append(element("h4", "", local(photo.title)));
   figure.append(trigger, caption);
   return figure;
 }
