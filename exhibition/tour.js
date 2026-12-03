@@ -167,6 +167,7 @@ function renderLabel(container, entry, onStage) {
   container.replaceChildren(title);
   if (entry.credit) container.append(element("p", "tour-label-credit", local(entry.credit)));
   container.append(element("p", "tour-label-description", local(entry.description)));
+  if (entry.gameUrl) container.append(gameLauncher(entry, language, wallFilm.pause));
   if (entry.details) {
     const details = element("details", "tour-label-details");
     details.append(element("summary", "", local(copy.more)), element("p", "", local(entry.details)));

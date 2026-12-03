@@ -44,6 +44,7 @@ const detail = {
   title: document.querySelector("#detail-title"),
   credit: document.querySelector("#detail-credit"),
   description: document.querySelector("#detail-description"),
+  game: document.querySelector("#detail-game"),
   source: document.querySelector("#detail-source"),
   visual: dialog.querySelector(".detail-visual"),
 };
@@ -109,6 +110,9 @@ function fillDialog(entry) {
   if (entry.source) detail.source.href = entry.source;
   else detail.source.removeAttribute("href");
   detail.visual.replaceChildren(entry.video || entry.videoFile ? makeVideoPoster(entry) : makeVisual(entry));
+  detail.game.hidden = !entry.gameUrl;
+  detail.game.replaceChildren();
+  if (entry.gameUrl) detail.game.append(gameLauncher(entry, copyIndex));
 }
 
 function updateCard(card) {

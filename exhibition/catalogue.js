@@ -48,6 +48,7 @@ const catalogue = [
   },
   {
     id: "becoming-data",
+    gameUrl: "https://rose1-rose.github.io/Becoming_DATA/",
     image: "exhibition/game.webp",
     title: ["Becoming Data", "Becoming Data"],
     credit: ["Ruoxi Wu · Computer game and photographic prints", "Ruoxi Wu · 电脑游戏与照片印刷品"],
